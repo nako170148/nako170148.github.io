@@ -2,7 +2,17 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 
-let projects: CollectionEntry<"projects">[] = await getCollection("projects");
+// 表示するプロジェクト（照明シミュレーター以外は一時的にコメントアウト）
+const visibleIds = [
+  "ligting-sim",
+  // "ddpm",
+  // "prikuraAR",
+  // "travel-sns",
+];
+
+let projects: CollectionEntry<"projects">[] = (await getCollection("projects")).filter(
+  (p: CollectionEntry<"projects">) => visibleIds.includes(p.id.replace(/\.md$/, ""))
+);
 
 // 並び順: order -> date(新しい順) -> title
 projects = projects.sort(
